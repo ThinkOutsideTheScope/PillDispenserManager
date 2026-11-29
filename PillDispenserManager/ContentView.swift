@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
 	@State private var connected = false
-	@EnvironmentalObject var ble: BLEManager
+	@EnvironmentObject var ble: BLEManager
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {

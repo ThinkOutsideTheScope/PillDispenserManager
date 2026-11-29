@@ -5,7 +5,7 @@ struct PillDispenserManagerApp: App {
 	@StateObject private var ble = BLEManager()
     var body: some Scene {
         WindowGroup {
-            ContentView().environmentalObject(ble)
+            ContentView().environmentObject(ble)
         }
     }
 }
