@@ -16,6 +16,7 @@ targets:
     sources:
       - PillDispenserManager
     info:
+      path: Info.plist
       properties:
         NSBluetoothAlwaysUsageDescription: "Allow Pill Dispenser Manager to connect to the Pill Dispenser device using Bluetooth"
         UILaunchScreen: {}
