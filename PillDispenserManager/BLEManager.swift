@@ -19,7 +19,7 @@ final class BLEManager: NSObject, ObservableObject {
     func startScan() {
         guard central.state == .poweredOn else { return }
         discovered.removeAll()
-        central.scanForPeripherals(withServices: [serviceUUID])
+        central.scanForPeripherals(withServices: nil)
     }
 
     func stopScan() { central.stopScan() }
