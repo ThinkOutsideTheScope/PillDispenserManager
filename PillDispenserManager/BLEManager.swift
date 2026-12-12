@@ -7,8 +7,8 @@ final class BLEManager: NSObject, ObservableObject {
     @Published var lastValue: Data?
 
     private var central: CBCentralManager!
-    private let serviceUUID = CBUUID(string: "180D") // replace with your service
-    private let charUUID = CBUUID(string: "2A37")    // replace with your characteristic
+    private let serviceUUID = CBUUID(string: "3cc4d26f-2fd0-410d-8139-c6b50a60e02f")
+	private let currentTimeCharUUID = CBUUID(string: "7e0ad481-ed58-4fde-b54b-411beaa93d5d")
 
     override init() {
         super.init()
@@ -19,7 +19,7 @@ final class BLEManager: NSObject, ObservableObject {
     func startScan() {
         guard central.state == .poweredOn else { return }
         discovered.removeAll()
-        central.scanForPeripherals(withServices: nil)
+        central.scanForPeripherals(withServices: [serviceUUID])
     }
 
     func stopScan() { central.stopScan() }
