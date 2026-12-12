@@ -8,7 +8,7 @@ final class BLEManager: NSObject, ObservableObject {
 
     private var central: CBCentralManager!
     private let serviceUUID = CBUUID(string: "3cc4d26f-2fd0-410d-8139-c6b50a60e02f")
-	private let currentTimeCharUUID = CBUUID(string: "7e0ad481-ed58-4fde-b54b-411beaa93d5d")
+	private let timestampCharUUID = CBUUID(string: "7e0ad481-ed58-4fde-b54b-411beaa93d5d")
 
     override init() {
         super.init()
@@ -65,7 +65,7 @@ extension BLEManager: CBCentralManagerDelegate {
 extension BLEManager: CBPeripheralDelegate {
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         peripheral.services?.forEach {
-            peripheral.discoverCharacteristics([charUUID], for: $0)
+            peripheral.discoverCharacteristics([timestampCharUUID], for: $0)
         }
     }
 
