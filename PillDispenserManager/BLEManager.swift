@@ -45,7 +45,7 @@ final class BLEManager: NSObject, ObservableObject {
 
 	func sendTimestamp() {
 		guard let peripheral = connected,
-			let characteristic = timestampCharacteristic else {
+			let characteristic = timestampChar else {
 			print("Timestamp characteristic not ready")
 			return
 		}
@@ -108,7 +108,7 @@ extension BLEManager: CBPeripheralDelegate {
 			let characteristic = service.characteristics?.first(where: { $0.uuid == timestampCharUUID })
 		else { return }
 
-		timestampCharacteristic = characteristic
+		timestampChar = characteristic
 
 		if characteristic.properties.contains(.notify) {
 			peripheral.setNotifyValue(true, for: characteristic)
