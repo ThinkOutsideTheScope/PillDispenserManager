@@ -5,6 +5,7 @@ final class BLEManager: NSObject, ObservableObject {
     @Published var discovered: [CBPeripheral] = []
     @Published var connected: CBPeripheral?
     @Published var lastValue: Data?
+	@Published private(set) var timestampChar: CBCharacteristic?
 
     private var central: CBCentralManager!
     private let serviceUUID = CBUUID(string: "3cc4d26f-2fd0-410d-8139-c6b50a60e02f")
@@ -33,6 +34,37 @@ final class BLEManager: NSObject, ObservableObject {
     func disconnect() {
         if let p = connected { central.cancelPeripheralConnection(p) }
     }
+
+	func sendCommand(_ command: String, to characteristic: CBCharacteristic) {
+		guard let data = command.data(using: .utf8) else { return }
+		let writeType: CBCharacteristicWriteType = characteristic.properties.contains(.write)
+			? .withResponse
+			: .withoutResponse
+		connected?.writeValue(data, for: characteristic, type: writeType)
+	}
+
+	func sendTimestamp() {
+		guard let peripheral = connected,
+			let characteristic = timestampCharacteristic else {
+			print("Timestamp characteristic not ready")
+			return
+		}
+
+		let writeType: CBCharacteristicWriteType
+		if characteristic.properties.contains(.write) {
+			writeType = .withResponse
+		} else if characteristic.properties.contains(.writeWithoutResponse) {
+			writeType = .withoutResponse
+		} else {
+			print("Timestamp characteristic is not writable")
+			return
+		}
+
+		var seconds = UInt64(Date().timeIntervalSince1970).littleEndian
+		let data = Data(bytes: &seconds, count: MemoryLayout<UInt64>.size)
+
+		peripheral.writeValue(data, for: characteristic, type: writeType)
+	}
 }
 
 extension BLEManager: CBCentralManagerDelegate {
@@ -70,14 +102,20 @@ extension BLEManager: CBPeripheralDelegate {
     }
 
     func peripheral(_ peripheral: CBPeripheral,
-                    didDiscoverCharacteristicsFor service: CBService,
-                    error: Error?) {
-        service.characteristics?.forEach {
-            if $0.properties.contains(.notify) {
-                peripheral.setNotifyValue(true, for: $0)
-            }
-        }
-    }
+					didDiscoverCharacteristicsFor service: CBService,
+					error: Error?) {
+		guard error == nil,
+			let characteristic = service.characteristics?.first(where: { $0.uuid == timestampCharUUID })
+		else { return }
+
+		timestampCharacteristic = characteristic
+
+		if characteristic.properties.contains(.notify) {
+			peripheral.setNotifyValue(true, for: characteristic)
+		}
+
+		sendTimestamp()
+	}
 
     func peripheral(_ peripheral: CBPeripheral,
                     didUpdateValueFor characteristic: CBCharacteristic,
