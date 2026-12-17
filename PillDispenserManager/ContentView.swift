@@ -15,27 +15,46 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                ForEach(ble.discovered, id: \.identifier) { peripheral in
-                    Button {
-                        ble.connect(peripheral)
-                    } label: {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(peripheral.name ?? "Unknown")
-                                    .font(.body)
-                                Text(peripheral.identifier.uuidString)
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .foregroundStyle(.secondary)
-                        }
-                        .padding()
-                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
-                    }
-                    .buttonStyle(.plain)
-                }
+				if ble.connected == nil {
+					ForEach(ble.discovered, id: \.identifier) { peripheral in
+						Button {
+							ble.connect(peripheral)
+						} label: {
+							HStack {
+								VStack(alignment: .leading, spacing: 2) {
+									Text(peripheral.name ?? "Unknown")
+										.font(.body)
+									Text(peripheral.identifier.uuidString)
+										.font(.caption2)
+										.foregroundStyle(.secondary)
+								}
+								Spacer()
+								Image(systemName: "chevron.right")
+									.foregroundStyle(.secondary)
+							}
+							.padding()
+							.background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
+						}
+						.buttonStyle(.plain)
+					}
+				} else {
+					Button {
+						ble.disconnect()
+					} label: {
+						HStack {
+							VStack {
+								Text("Connected to \(peripheral.name ?? "Unknown")")
+												.font(.body)
+								Text(peripheral.identifier.uuidString)
+									.font(.caption2)
+									.foregroundStyle(.secondary)
+							}
+							Spacer()
+							Image(systemName: "xmark.circle.fill")
+								.foregroundStyle(.red)
+						}
+					}
+				}
             }
             .padding()
         }
