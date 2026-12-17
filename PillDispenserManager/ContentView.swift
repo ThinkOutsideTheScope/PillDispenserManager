@@ -38,21 +38,23 @@ struct ContentView: View {
 						.buttonStyle(.plain)
 					}
 				} else {
-					Button {
-						ble.disconnect()
-					} label: {
-						HStack {
-							VStack {
-								Text("Connected to \(ble.peripheral?.name ?? "Unknown")")
-												.font(.body)
-								Text(ble.peripheral?.identifier.uuidString)
-									.font(.caption2)
-									.foregroundStyle(.secondary)
-							}
-							Spacer()
-							Image(systemName: "xmark.circle.fill")
+					HStack {
+						VStack {
+							Text("Connected to \(ble.connected?.name ?? "Unknown")")
+											.font(.body)
+							Text(ble.connected?.identifier.uuidString)
+								.font(.caption2)
+								.foregroundStyle(.secondary)
+						}
+						Spacer()
+						Button {
+							ble.disconnect()
+						} label: {
+							Text("Disconnect")
 								.foregroundStyle(.red)
 						}
+						Image(systemName: "xmark")
+							.foregroundStyle(.red)
 					}
 				}
             }
