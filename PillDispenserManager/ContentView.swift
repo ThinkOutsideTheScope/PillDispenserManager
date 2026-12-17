@@ -42,7 +42,7 @@ struct ContentView: View {
 						VStack {
 							Text("Connected to \(ble.connected?.name ?? "Unknown")")
 											.font(.body)
-							Text(ble.connected?.identifier.uuidString)
+							Text(ble.connected?.identifier.uuidString ?? "Unknown")
 								.font(.caption2)
 								.foregroundStyle(.secondary)
 						}
