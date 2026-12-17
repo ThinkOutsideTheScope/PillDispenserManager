@@ -43,9 +43,9 @@ struct ContentView: View {
 					} label: {
 						HStack {
 							VStack {
-								Text("Connected to \(peripheral.name ?? "Unknown")")
+								Text("Connected to \(ble.peripheral?.name ?? "Unknown")")
 												.font(.body)
-								Text(peripheral.identifier.uuidString)
+								Text(ble.peripheral?.identifier.uuidString)
 									.font(.caption2)
 									.foregroundStyle(.secondary)
 							}
